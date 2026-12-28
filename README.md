@@ -73,6 +73,14 @@ Open https://houzhongyu.github.io/agent-ops-playbook/ to try four real client-si
 3. **Pre-Push Leak & Spend-Guardrail Auditor** — test secret, Solana keypair array, local-path, and implicit-spend-approval detection live in the browser.
 4. **Copy-Ready Production Template Library** — one-click copy for `AGENTS.starter.md`, `clean_agent.sh`, `agent_lease.py` commands, and `handoff-envelope.json`.
 
+### Screenshots (Live 1440×900 Captures)
+
+![AgentOps Playbook Hero & Control Plane](./screenshots/01-hero-architecture.png)
+
+![Multi-Agent Worktree & TTL Lease Simulator](./screenshots/02-lease-simulator.png)
+
+![Pre-Push Leak & Spend-Guardrail Inspector](./screenshots/03-leak-auditor.png)
+
 ---
 
 ## Attribution
