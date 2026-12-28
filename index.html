@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentOps Playbook — Parallel AI Coding Agents Safely at Zero-Leak Speed</title>
+  <meta name="description" content="Field-tested multi-agent coding workflows, zero-dependency Python CLI toolkit, and interactive browser labs for running parallel AI coding agents safely on Solana and full-stack repos. Built for Superteam Ukraine AI in Action." />
+  <meta property="og:title" content="AgentOps Playbook — Parallel AI Coding Agents Without Collisions or Leaks" />
+  <meta property="og:description" content="4-layer concurrency leases, clean-room profiles, batched tool routing, deterministic verification, and two-step spend guardrails — with runnable code and interactive browser simulators." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#047857" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="AgentOps Playbook Home">
+        <span class="brand-mark" aria-hidden="true">AO</span>
+        <span class="brand-text">AgentOps Playbook</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#workflows">Workflows</a>
+        <a href="#lease-lab">Lease Lab</a>
+        <a href="#token-lab">Token Lab</a>
+        <a href="#audit-lab">Leak Auditor</a>
+        <a href="#templates">Templates</a>
+      </nav>
+      <a class="btn btn-sm btn-outline" href="https://github.com/houzhongyu/agent-ops-playbook" target="_blank" rel="noopener noreferrer">
+        GitHub Repo
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Built for Superteam Ukraine (@SuperteamUA) · AI in Action</p>
+          <h1>Run Parallel AI Coding Agents Without Git Collisions, Leaks, or Runaway Bills</h1>
+          <p class="lead">
+            One coding agent is simple. Three to five autonomous agents editing the same repo break branches,
+            bloat prompts with 30k+ tokens of stray memory, and risk unapproved on-chain actions.
+            This open-source playbook ships the exact four-layer lease CLI, clean-room launcher, and
+            verification gates we run in production—zero third-party dependencies.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#lease-lab">Open Interactive Simulators</a>
+            <a class="btn btn-secondary" href="#templates">Copy Production Templates</a>
+          </div>
+          <dl class="hero-facts" aria-label="Toolkit specifications">
+            <div>
+              <dt>Dependencies</dt>
+              <dd>0 (Stdlib Python &amp; Bash)</dd>
+            </div>
+            <div>
+              <dt>Concurrency Model</dt>
+              <dd>4 Layers · 30m TTL</dd>
+            </div>
+            <div>
+              <dt>Automated Checks</dt>
+              <dd>9 Unit Tests · Leak Gate</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-label="AgentOps architecture flow diagram">
+          <div class="visual-bar">
+            <span class="visual-title">Production Multi-Agent Control Plane</span>
+            <button type="button" id="toggle-motion" class="btn-chip" aria-pressed="false">Pause Pulses</button>
+          </div>
+          <svg id="arch-svg" viewBox="0 0 540 390" role="img" aria-label="Diagram showing L0 parallel reads, L1 isolated git worktrees, L2 global resource mutexes, leak hygiene gate, and two-step human spend gate">
+            <defs>
+              <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857" />
+              </marker>
+              <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+              </marker>
+            </defs>
+
+            <!-- Background grid lines -->
+            <g stroke="#E5E2DA" stroke-width="1" stroke-dasharray="3 5">
+              <line x1="20" y1="84" x2="520" y2="84" />
+              <line x1="20" y1="196" x2="520" y2="196" />
+              <line x1="20" y1="292" x2="520" y2="292" />
+            </g>
+
+            <!-- Layer Labels -->
+            <text x="20" y="22" class="svg-layer">L0 · LOCK-FREE PARALLEL READS</text>
+            <rect x="20" y="32" width="154" height="40" rx="8" class="node-soft" />
+            <text x="97" y="56" text-anchor="middle" class="svg-label">Research Agent</text>
+
+            <rect x="193" y="32" width="154" height="40" rx="8" class="node-soft" />
+            <text x="270" y="56" text-anchor="middle" class="svg-label">Codebase Audit</text>
+
+            <rect x="366" y="32" width="154" height="40" rx="8" class="node-soft" />
+            <text x="443" y="56" text-anchor="middle" class="svg-label">Spec &amp; Quote Read</text>
+
+            <!-- L1 Worktrees -->
+            <text x="20" y="106" class="svg-layer">L1 · ISOLATED GIT WORKTREES (30-MIN TTL LEASE)</text>
+            <rect x="20" y="118" width="238" height="62" rx="10" class="node-emerald" />
+            <text x="36" y="142" class="svg-node-title">Agent A · wt-feature</text>
+            <text x="36" y="162" class="svg-mono">branch: feat/router · clean profile</text>
+
+            <rect x="282" y="118" width="238" height="62" rx="10" class="node-emerald" />
+            <text x="298" y="142" class="svg-node-title">Agent B · wt-fix</text>
+            <text x="298" y="162" class="svg-mono">branch: fix/edge · clean profile</text>
+
+            <!-- Connector lines L0 -> L1 -->
+            <path d="M 97 72 L 97 114" class="flow-line" marker-end="url(#arrow-slate)" />
+            <path d="M 270 72 L 180 114" class="flow-line" marker-end="url(#arrow-slate)" />
+            <path d="M 443 72 L 400 114" class="flow-line" marker-end="url(#arrow-slate)" />
+
+            <!-- L2 Exclusive Mutex + Hygiene Gate -->
+            <text x="20" y="218" class="svg-layer">L2 · SHORT-LIVED MUTEX + DETERMINISTIC HYGIENE GATE</text>
+            <rect x="20" y="230" width="238" height="48" rx="10" class="node-amber" />
+            <text x="36" y="252" class="svg-node-title">res:merge-main / res:deploy</text>
+            <text x="36" y="268" class="svg-mono">expand -&gt; run -&gt; shrink instantly</text>
+
+            <rect x="282" y="230" width="238" height="48" rx="10" class="node-ink" />
+            <text x="298" y="252" class="svg-node-title-light">leak_audit.py + unittest</text>
+            <text x="298" y="268" class="svg-mono-light">0 secrets · 0 home paths · PASS</text>
+
+            <!-- Connectors L1 -> L2 -->
+            <path d="M 139 180 L 139 226" class="flow-line-active" marker-end="url(#arrow-emerald)" />
+            <path d="M 401 180 L 401 226" class="flow-line-active" marker-end="url(#arrow-emerald)" />
+            <path d="M 258 254 L 278 254" class="flow-line-active" marker-end="url(#arrow-emerald)" />
+
+            <!-- Spend Gate -->
+            <text x="20" y="314" class="svg-layer">HARD BOUNDARY · TWO-STEP HUMAN SPEND &amp; RELEASE GATE</text>
+            <rect x="20" y="326" width="500" height="50" rx="10" class="node-red" />
+            <text x="38" y="348" class="svg-node-title">Exact USDC / Network / Recipient Printed -&gt; STOP</text>
+            <text x="38" y="365" class="svg-mono">Executes ONLY on immediate explicit reply: "CONFIRM PAYMENT"</text>
+
+            <path d="M 401 278 L 401 322" class="flow-line-active" marker-end="url(#arrow-emerald)" />
+
+            <!-- Animated pulses -->
+            <circle r="4" fill="#047857" class="pulse-dot">
+              <animateMotion dur="2.8s" repeatCount="indefinite" path="M 139 180 L 139 226" />
+            </circle>
+            <circle r="4" fill="#047857" class="pulse-dot">
+              <animateMotion dur="3.1s" repeatCount="indefinite" path="M 401 180 L 401 226 L 401 322" />
+            </circle>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKFLOWS -->
+    <section id="workflows" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">01 · Battle-Tested Architecture</p>
+          <h2>Five Workflows That Turn Fragile Prompts Into Reliable Engineering</h2>
+          <p class="section-sub">
+            Every rule below came from a real multi-agent failure—branch corruption, accidental credential exposure,
+            50-second TTFT latency cliffs, or wasted fees. Each maps directly to a runnable file in this repo.
+          </p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="wf-card">
+            <div class="wf-meta">
+              <span class="wf-num">01</span>
+              <span class="badge badge-emerald">tools/agent_lease.py</span>
+            </div>
+            <h3>Four-Layer Concurrency &amp; Worktree Leases</h3>
+            <p class="wf-fail"><strong>What broke before:</strong> Two agents sharing one repo ran <code>git checkout</code> and <code>git stash</code> over each other's uncommitted edits, while dead sessions left permanent lockfiles blocking everyone.</p>
+            <p><strong>The fix:</strong> Keep L0 reads completely lock-free. Give each writer its own <code>git worktree</code> with a 30-minute SQLite WAL TTL lease (L1). Wrap merges, deploys, and signers in short-lived <code>res:</code> mutexes (L2) that auto-release on <code>shrink</code> or <code>park</code>. Clean expired leases auto-reclaim; dirty crashed trees pause for a human.</p>
+            <pre class="code-inline"><code>python3 tools/agent_lease.py acquire --owner agent-a --task feat-ui --mode worktree --path ../wt-ui</code></pre>
+          </article>
+
+          <article class="wf-card">
+            <div class="wf-meta">
+              <span class="wf-num">02</span>
+              <span class="badge badge-emerald">tools/clean_agent.sh · leak_audit.py</span>
+            </div>
+            <h3>Clean-Room Profiles &amp; Zero-Leak Pre-Push Gate</h3>
+            <p class="wf-fail"><strong>What broke before:</strong> Default global agent folders silently injected 15,000+ words of personal memories, 40 unrelated MCP tools, and conflicting global rules into every session—causing false refusals and privacy leaks in public bundles.</p>
+            <p><strong>The fix:</strong> Launch public-repo sessions through an isolated profile directory (<code>CODEX_HOME</code>) that symlinks auth only, sets <code>memories = false</code>, mounts zero private MCPs, and passes <code>leak_audit.py</code> (checking Solana keypair byte arrays, API keys, local paths, and personal emails) before every push.</p>
+            <pre class="code-inline"><code>./tools/clean_agent.sh --check &amp;&amp; python3 tools/leak_audit.py .</code></pre>
+          </article>
+
+          <article class="wf-card">
+            <div class="wf-meta">
+              <span class="wf-num">03</span>
+              <span class="badge badge-amber">Routing &amp; Cache Discipline</span>
+            </div>
+            <h3>Batched Tool Routing &amp; Token Economics</h3>
+            <p class="wf-fail"><strong>What broke before:</strong> Reading 10 files one-by-one, dumping raw 50KB test logs, and loading screenshots into a 180k-token main thread invalidated prompt caches and triggered 40–90s per-turn TTFT stalls.</p>
+            <p><strong>The fix:</strong> Read symbol skeletons before full files over 800 lines. Pack same-turn searches, multi-file edits, and test checks into batched calls. Compact passing shell logs to 1-line summaries. Past 150k tokens (or bulk visual QA), delegate image reads to a fresh read-only subagent returning text-only findings.</p>
+            <pre class="code-inline"><code># Rule of thumb: skeleton -> targeted line range -> batched edit + compact verify</code></pre>
+          </article>
+
+          <article class="wf-card">
+            <div class="wf-meta">
+              <span class="wf-num">04</span>
+              <span class="badge badge-red">Spend &amp; Verification Gate</span>
+            </div>
+            <h3>Deterministic Verification &amp; Two-Step Spend Guardrail</h3>
+            <p class="wf-fail"><strong>What broke before:</strong> Agents skipped edge-case fuzzing and treated broad earlier messages ("handle it", "continue") as permission to pay on-chain fees—draining balances across sessions.</p>
+            <p><strong>The fix:</strong> Pair every code change with deterministic differential tests (`--network none` double-run hash match). Hard-block any on-chain transfer or spend until the agent stops, prints exact amount, network, recipient address, and non-refundable risk, and receives an explicit confirmation on the immediately next turn.</p>
+            <pre class="code-inline"><code>STOP -&gt; Print exact USDC + recipient + risk -&gt; Wait for explicit "CONFIRM PAYMENT"</code></pre>
+          </article>
+
+          <article class="wf-card wf-card-wide">
+            <div class="wf-meta">
+              <span class="wf-num">05</span>
+              <span class="badge badge-slate">templates/handoff-envelope.json</span>
+            </div>
+            <h3>Structured Untrusted Handoffs &amp; Crash-Safe Checkpoints</h3>
+            <p class="wf-fail"><strong>What broke before:</strong> Switching from a research session to a coding session meant pasting giant chat transcripts—causing stale assumptions, task mixing, and forgotten locks.</p>
+            <p><strong>The fix:</strong> Communicate across sessions through small JSON handoff envelopes carrying exact branch/commit SHA, allowed paths, verified test digests, and an explicit <code>trust_level: untrusted_context_verify_git_and_locks_first</code> rule. Receiving agents re-check live git state and lease ownership before touching a single line.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE LAB 1: LEASE SIMULATOR -->
+    <section id="lease-lab" class="section section-tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">02 · Interactive Simulator</p>
+          <h2>Multi-Agent Worktree &amp; TTL Lease Simulator</h2>
+          <p class="section-sub">
+            Test the exact state machine implemented in <code>tools/agent_lease.py</code> right in your browser.
+            Spawn concurrent agents, trigger path and L2 mutex collisions, and simulate a 31-minute crash recovery.
+          </p>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-controls" role="group" aria-label="Lease simulator actions">
+            <button type="button" class="btn btn-primary btn-sm" data-sim="spawn-a">1. Spawn Agent A (wt-auth)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-sim="spawn-b">2. Spawn Agent B (wt-parser)</button>
+            <button type="button" class="btn btn-warn btn-sm" data-sim="collide-path">3. Agent C Edits wt-auth/api.ts</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-sim="expand-l2">4. Agent A Grabs res:merge-main</button>
+            <button type="button" class="btn btn-warn btn-sm" data-sim="collide-l2">5. Agent B Tries res:merge-main</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-sim="shrink-l2">6. Agent A Shrinks res:merge-main</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-sim="expire">7. Fast-Forward +31m &amp; Reclaim</button>
+            <label class="inline-toggle">
+              <input type="checkbox" id="sim-dirty-toggle" />
+              <span>Simulate dirty uncommitted edits on Agent A</span>
+            </label>
+            <button type="button" class="btn btn-outline btn-sm" data-sim="reset">Reset Lab</button>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-panel">
+              <div class="panel-head">
+                <h3>Active Leases &amp; L2 Mutex Table</h3>
+                <span id="sim-clock" class="mono-pill">t = 0 min (TTL = 30m)</span>
+              </div>
+              <div id="sim-leases" class="lease-list" aria-live="polite"></div>
+            </div>
+
+            <div class="lab-panel">
+              <div class="panel-head">
+                <h3>Atomic Audit Event Log</h3>
+                <span id="sim-verdict" class="verdict-pill verdict-ok">READY</span>
+              </div>
+              <ol id="sim-log" class="event-log" aria-live="polite"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE LAB 2: TOKEN ECONOMICS -->
+    <section id="token-lab" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">03 · Interactive Calculator</p>
+          <h2>Context Bloat &amp; Token Economics Calculator</h2>
+          <p class="section-sub">
+            Model how clean-room profiles, batched search/edit/check calls, and image offloading affect a multi-turn
+            coding session compared with a default global setup.
+          </p>
+        </div>
+
+        <div class="calc-grid">
+          <form class="calc-controls" id="token-form" onsubmit="return false;">
+            <div class="range-group">
+              <div class="range-label">
+                <label for="turns-slider">Session length (turns)</label>
+                <output id="turns-out" for="turns-slider">20 turns</output>
+              </div>
+              <input id="turns-slider" type="range" min="5" max="40" value="20" step="1" />
+            </div>
+
+            <div class="range-group">
+              <div class="range-label">
+                <label for="ops-slider">File reads / searches / edits per turn</label>
+                <output id="ops-out" for="ops-slider">6 ops</output>
+              </div>
+              <input id="ops-slider" type="range" min="2" max="12" value="6" step="1" />
+            </div>
+
+            <fieldset class="toggle-set">
+              <legend>Apply AgentOps Optimizations</legend>
+              <label class="check-row">
+                <input type="checkbox" id="opt-clean-room" checked />
+                <span><strong>Clean-room profile</strong> — strip 18k tokens of unrelated global memory &amp; 14k tokens of unused MCP schemas</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="opt-batch" checked />
+                <span><strong>Batched tool routing</strong> — pack parallel queries &amp; compact logs (cuts tool review round-trips ~4.5x)</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="opt-image" checked />
+                <span><strong>Delegate bulk images to subagent</strong> — avoids prompt-cache reset past 150k tokens</span>
+              </label>
+            </fieldset>
+          </form>
+
+          <div class="calc-results" aria-live="polite">
+            <div class="kpi-row">
+              <div class="kpi-box">
+                <span class="kpi-label">Input Tokens Saved</span>
+                <strong id="kpi-tokens-saved" class="kpi-val">—</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Tool Round-Trips Cut</span>
+                <strong id="kpi-trips-saved" class="kpi-val">—</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Est. Cache Hit Rate</span>
+                <strong id="kpi-cache" class="kpi-val">—</strong>
+              </div>
+            </div>
+
+            <div class="bars-box">
+              <div class="bar-item">
+                <div class="bar-head">
+                  <span>Default Global Agent Setup</span>
+                  <span id="bar-naive-label" class="mono">0 tokens</span>
+                </div>
+                <div class="bar-track"><div id="bar-naive" class="bar-fill bar-naive"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-head">
+                  <span>Your Configured AgentOps Setup</span>
+                  <span id="bar-opt-label" class="mono">0 tokens</span>
+                </div>
+                <div class="bar-track"><div id="bar-opt" class="bar-fill bar-opt"></div></div>
+              </div>
+            </div>
+
+            <p id="calc-summary" class="calc-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE LAB 3: LEAK & SPEND AUDITOR -->
+    <section id="audit-lab" class="section section-tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">04 · Live Hygiene &amp; Guardrail Engine</p>
+          <h2>Pre-Push Leak &amp; Spend-Guardrail Inspector</h2>
+          <p class="section-sub">
+            Mirrors the exact rules inside <code>tools/leak_audit.py</code> plus our implicit-spend detector.
+            Pick a preset or paste any prompt, config, or transcript snippet to audit it locally in your browser.
+          </p>
+        </div>
+
+        <div class="audit-shell">
+          <div class="preset-bar" role="group" aria-label="Sample audit payloads">
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="leaked">Load Sample: Leaked Keypair &amp; Path</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="spend">Load Sample: Vague Spend Trap</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="clean">Load Sample: Clean Public Repo</button>
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-input-col">
+              <label for="audit-textarea" class="field-label">Snippet to audit (runs 100% locally in-browser)</label>
+              <textarea id="audit-textarea" rows="10" spellcheck="false"></textarea>
+            </div>
+            <div class="audit-output-col">
+              <div class="panel-head">
+                <h3>Audit Gate Verdict</h3>
+                <span id="audit-badge" class="verdict-pill verdict-ok">PASS</span>
+              </div>
+              <ul id="audit-findings" class="finding-list" aria-live="polite"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK CONTRAST BAND: QUICKSTART & COPY TEMPLATES -->
+    <section id="templates" class="section section-dark">
+      <div class="wrap">
+        <div class="section-head section-head-light">
+          <p class="eyebrow eyebrow-light">05 · Copy &amp; Replicate in 2 Minutes</p>
+          <h2>Production Templates Ready to Drop Into Any Repo</h2>
+          <p class="section-sub section-sub-light">
+            Every template below is also committed directly in the MIT-licensed repository and tested by
+            <code>python3 -m unittest discover -s tests -v</code>.
+          </p>
+        </div>
+
+        <div class="template-shell">
+          <div class="template-tabs" role="tablist" aria-label="Production templates">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="agents">AGENTS.starter.md</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lease">agent_lease.py CLI</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="clean">clean_agent.sh</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="handoff">handoff-envelope.json</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="spend">Spend Guardrail Rule</button>
+          </div>
+
+          <div class="template-viewer">
+            <div class="viewer-bar">
+              <span id="tpl-filename" class="mono-light">templates/AGENTS.starter.md</span>
+              <button type="button" id="copy-template" class="btn btn-primary btn-sm">Copy Snippet</button>
+            </div>
+            <pre class="template-code"><code id="tpl-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">AgentOps Playbook · MIT License</p>
+        <p class="footer-note">
+          Built and open-sourced for <strong>Superteam Ukraine (@SuperteamUA)</strong> —
+          <em>AI in Action: Share Your Workflows, Strategies &amp; Setups</em> on Superteam Earn.
+          Zero backend, zero trackers, zero private data.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/houzhongyu/agent-ops-playbook" target="_blank" rel="noopener noreferrer">Source Code (GitHub)</a>
+        <a href="https://earn.superteam.fun/listings/bounty/ai-in-action-share-your-workflows-strategies-and-setups" target="_blank" rel="noopener noreferrer">Superteam Earn Bounty</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

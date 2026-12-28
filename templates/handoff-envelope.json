@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "handoff-20261228-feat-swap-guard",
+  "from_agent": "research-agent-01",
+  "to_agent": "impl-agent-02",
+  "priority": "high",
+  "trust_level": "untrusted_context_verify_git_and_locks_first",
+  "scope": {
+    "worktree": "../wt-swap-guard",
+    "branch": "feat/swap-guard",
+    "allowed_paths": [
+      "src/swap/quote.ts",
+      "tests/swap.test.ts"
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "unit_test",
+      "command": "node --test tests/swap.test.ts",
+      "result": "14/14 PASS",
+      "commit_sha": "a1b2c3d4e5f6"
+    },
+    {
+      "kind": "leak_audit",
+      "command": "python3 tools/leak_audit.py .",
+      "result": "PASS (0 findings)"
+    }
+  ],
+  "completed": [
+    "Added max-slippage check (<= 30 bps) on Solana USDC->USDT quote builder",
+    "Verified ATA idempotent creation handles fresh deposit addresses"
+  ],
+  "next_action": "Review edge cases for zero-balance accounts; do NOT execute mainnet transfer until human replies CONFIRM PAYMENT.",
+  "blocked_actions": [
+    "mainnet_transfer",
+    "git_push_force"
+  ]
+}
